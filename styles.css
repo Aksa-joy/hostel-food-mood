@@ -1,0 +1,670 @@
+/* Enhanced Hostel Food Mood Tracker Pro Styles */
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container-fluid {
+    padding: 20px;
+}
+
+/* Header Styling */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.weather-widget {
+    margin-top: 10px;
+}
+
+/* Card Enhancements */
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-header {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* NEW: Face Attendance Styles */
+.camera-container {
+    position: relative;
+    display: inline-block;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.camera-container video {
+    border-radius: 15px;
+    background: #000;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.face-frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border: 3px solid #00ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    animation: faceFramePulse 2s ease-in-out infinite;
+}
+
+@keyframes faceFramePulse {
+    0%, 100% { 
+        border-color: #00ff00;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    }
+    50% { 
+        border-color: #ffff00;
+        box-shadow: 0 0 30px rgba(255, 255, 0, 0.8);
+    }
+}
+
+.scanning-text {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    animation: scanningBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes scanningBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.attendance-info {
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    height: 100%;
+}
+
+.attendance-status {
+    margin: 20px 0;
+}
+
+.attendance-status p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* Mood Buttons */
+.mood-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mood-btn {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 15px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.mood-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mood-btn.selected {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.mood-btn .emoji {
+    font-size: 1.5rem;
+}
+
+.mood-btn .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Aesthetics Buttons */
+.aesthetics-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.aesthetic-btn {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 15px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.aesthetic-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.aesthetic-btn.selected {
+    border-color: #ff6b6b;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+}
+
+.aesthetic-btn .emoji {
+    font-size: 1.5rem;
+}
+
+.aesthetic-btn .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Spice Level Slider */
+.form-range::-webkit-slider-thumb {
+    background: #dc3545;
+}
+
+.form-range::-moz-range-thumb {
+    background: #dc3545;
+}
+
+/* History List */
+.history-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.history-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.history-item .date {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.history-item .food-name {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.history-item .mood-display {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.history-item .notes {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.history-item .spice-level {
+    font-size: 0.8rem;
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.history-item .aesthetics {
+    font-size: 0.8rem;
+    color: #ff6b6b;
+    font-weight: 600;
+}
+
+.history-item .noise-level {
+    font-size: 0.8rem;
+    color: #6f42c1;
+    font-weight: 600;
+}
+
+/* Meme Modal */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-bottom: none;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+#memeText {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+#memeSubtext {
+    font-size: 1.1rem;
+}
+
+/* Chef Apology Modal */
+#chefApologyModal .modal-header {
+    background: linear-gradient(135deg, #ffc107, #ffb300);
+    color: #212529;
+}
+
+#chefApologyText {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #ffc107;
+}
+
+#chefApologySubtext {
+    font-size: 1rem;
+}
+
+/* Streak Badges */
+.badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+/* Weather Widget */
+.weather-widget {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 25px;
+    display: inline-block;
+}
+
+/* Chef Prediction */
+
+
+/* Food Swap Suggestion */
+#foodSwapSuggestion {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #28a745;
+}
+
+/* Nostalgia Mode */
+
+
+/* Chart Containers */
+canvas {
+    max-height: 300px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mood-buttons, .aesthetics-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .container-fluid {
+        padding: 10px;
+    }
+    
+    .card {
+        margin-bottom: 20px;
+    }
+    
+    #memeText, #chefApologyText {
+        font-size: 1.5rem;
+    }
+    
+    .camera-container {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .camera-container video {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Scrollbar Styling */
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: #5a67d8;
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bounce {
+    animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Success Animation */
+.success-animation {
+    animation: successPulse 0.5s ease-in-out;
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Loading Spinner */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Button Styles */
+.btn {
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+}
+
+/* Form Enhancements */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Badge Enhancements */
+.badge {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+}
+
+/* Card Header Icons */
+.card-header h3, .card-header h4, .card-header h5 {
+    margin: 0;
+}
+
+/* Weather Widget Enhancement */
+.weather-widget {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Chef Prediction Enhancement */
+#chefPrediction {
+    position: relative;
+    overflow: hidden;
+}
+
+#chefPrediction::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Custom Color Classes */
+.bg-pink {
+    background-color: #e91e63 !important;
+}
+
+.bg-orange {
+    background-color: #ff9800 !important;
+}
+
+.bg-teal {
+    background-color: #009688 !important;
+}
+
+.bg-indigo {
+    background-color: #3f51b5 !important;
+}
+
+.bg-cyan {
+    background-color: #00bcd4 !important;
+}
+
+.bg-magenta {
+    background-color: #e91e63 !important;
+}
+
+.bg-brown {
+    background-color: #8B4513 !important;
+}
+
+.bg-gray {
+    background-color: #6c757d !important;
+}
+
+.btn-pink {
+    background-color: #e91e63;
+    border-color: #e91e63;
+    color: white;
+}
+
+.btn-pink:hover {
+    background-color: #c2185b;
+    border-color: #c2185b;
+    color: white;
+}
+
+.btn-orange {
+    background-color: #ff9800;
+    border-color: #ff9800;
+    color: white;
+}
+
+.btn-orange:hover {
+    background-color: #f57c00;
+    border-color: #f57c00;
+    color: white;
+}
+
+.btn-teal {
+    background-color: #009688;
+    border-color: #009688;
+    color: white;
+}
+
+.btn-teal:hover {
+    background-color: #00796b;
+    border-color: #00796b;
+    color: white;
+}
+
+.btn-indigo {
+    background-color: #3f51b5;
+    border-color: #3f51b5;
+    color: white;
+}
+
+.btn-indigo:hover {
+    background-color: #303f9f;
+    border-color: #303f9f;
+    color: white;
+}
+
+.btn-cyan {
+    background-color: #00bcd4;
+    border-color: #00bcd4;
+    color: white;
+}
+
+.btn-cyan:hover {
+    background-color: #0097a7;
+    border-color: #0097a7;
+    color: white;
+}
+
+.btn-magenta {
+    background-color: #e91e63;
+    border-color: #e91e63;
+    color: white;
+}
+
+.btn-magenta:hover {
+    background-color: #c2185b;
+    border-color: #c2185b;
+    color: white;
+}
+
+/* Purple background for horoscope */
+.bg-purple {
+    background-color: #6f42c1 !important;
+}
+
+/* Heart rate animation */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.heartbeat {
+    animation: heartbeat 1s ease-in-out infinite;
+}
+
+/* Nostalgia glow effect */
+.nostalgia-glow {
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
+    animation: nostalgiaPulse 2s ease-in-out infinite;
+}
+
+@keyframes nostalgiaPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 193, 7, 0.5); }
+    50% { box-shadow: 0 0 30px rgba(255, 193, 7, 0.8); }
+}
+
+/* NEW: Face detection animation */
+@keyframes faceDetected {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    50% { transform: scale(1.2) rotate(0deg); }
+    75% { transform: scale(1.1) rotate(-5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.face-detected {
+    animation: faceDetected 0.5s ease-in-out;
+}
+
+/* NEW: Attendance success animation */
+@keyframes attendanceSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.attendance-success {
+    animation: attendanceSuccess 0.5s ease-in-out;
+}

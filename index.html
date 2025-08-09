@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍛 Hostel Food Mood Tracker Pro - AI-POWERED ULTIMATE EDITION</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <header class="text-center py-4 mb-4">
+            <h1 class="display-4 fw-bold text-primary">🍛 Hostel Food Mood Tracker Pro - AI-POWERED ULTIMATE EDITION</h1>
+            <p class="lead text-muted">Because your taste buds deserve to be heard (even if no one listens)</p>
+            <div class="weather-widget" id="weatherWidget">
+                <small class="text-muted">🌤️ Loading weather...</small>
+            </div>
+        </header>
+
+        <!-- NEW: Face Attendance Entry Gate -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">🚪 Face Attendance Entry Gate</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="text-center">
+                                    <div class="camera-container" id="cameraContainer">
+                                        <video id="video" width="400" height="300" autoplay muted></video>
+                                        <canvas id="canvas" width="400" height="300" style="display: none;"></canvas>
+                                        <div class="camera-overlay" id="cameraOverlay">
+                                            <div class="face-frame"></div>
+                                            <div class="scanning-text">Position your face in the frame</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="btn btn-primary btn-lg" id="startCamera">📷 Start Camera</button>
+                                        <button class="btn btn-success btn-lg" id="captureFace" style="display: none;">🎯 Capture Face</button>
+                                        <button class="btn btn-warning btn-lg" id="stopCamera" style="display: none;">⏹️ Stop Camera</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="attendance-info">
+                                    <h4>🚪 Face Attendance System</h4>
+                                    <div class="attendance-status">
+                                        <p><strong>📅 Today's Attendance:</strong> <span id="todayAttendance">Not Marked</span></p>
+                                        <p><strong>🕐 Last Entry:</strong> <span id="lastEntry">Never</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Left Column - Food Logging -->
+            <div class="col-lg-6">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">📝 Log Today's Food Experience</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="foodForm">
+                            <div class="mb-3">
+                                <label for="foodSelect" class="form-label">What did they serve today?</label>
+                                <div class="input-group">
+                                    <select class="form-select" id="foodSelect">
+                                        <option value="">Select or type a new food...</option>
+                                        <option value="Paneer Butter Masala">Paneer Butter Masala</option>
+                                        <option value="Chicken Biryani">Chicken Biryani</option>
+                                        <option value="Dal & Rice">Dal & Rice</option>
+                                        <option value="Cabbage Curry">Cabbage Curry</option>
+                                        <option value="Potato Curry">Potato Curry</option>
+                                        <option value="Sambar">Sambar</option>
+                                        <option value="Rasam">Rasam</option>
+                                        <option value="Mixed Vegetable Curry">Mixed Vegetable Curry</option>
+                                        <option value="Fish Curry">Fish Curry</option>
+                                        <option value="Egg Curry">Egg Curry</option>
+                                    </select>
+                                    <button class="btn btn-outline-secondary" type="button" id="addNewFoodBtn">+</button>
+                                </div>
+                                <input type="text" class="form-control mt-2" id="newFoodInput" placeholder="Or type a new food name..." style="display: none;">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">How did it make you feel?</label>
+                                <div class="mood-buttons">
+                                    <button type="button" class="mood-btn" data-mood="5" data-emoji="😍">
+                                        <span class="emoji">😍</span>
+                                        <span class="label">Heavenly</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="4" data-emoji="😊">
+                                        <span class="emoji">😊</span>
+                                        <span class="label">Happy</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="3" data-emoji="😐">
+                                        <span class="emoji">😐</span>
+                                        <span class="label">Meh</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="2" data-emoji="😕">
+                                        <span class="emoji">😕</span>
+                                        <span class="label">Sad</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="1" data-emoji="😡">
+                                        <span class="emoji">😡</span>
+                                        <span class="label">Angry</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="0" data-emoji="🤢">
+                                        <span class="emoji">🤢</span>
+                                        <span class="label">Disgusted</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Plate Aesthetics Rating -->
+                            <div class="mb-3">
+                                <label class="form-label">🎨 How Pretty Did the Food Look?</label>
+                                <div class="aesthetics-buttons">
+                                    <button type="button" class="aesthetic-btn" data-aesthetic="5" data-emoji="🤩">
+                                        <span class="emoji">🤩</span>
+                                        <span class="label">Gourmet</span>
+                                    </button>
+                                    <button type="button" class="aesthetic-btn" data-aesthetic="4" data-emoji="😍">
+                                        <span class="emoji">😍</span>
+                                        <span class="label">Pretty</span>
+                                    </button>
+                                    <button type="button" class="aesthetic-btn" data-aesthetic="3" data-emoji="😐">
+                                        <span class="emoji">😐</span>
+                                        <span class="label">Okay</span>
+                                    </button>
+                                    <button type="button" class="aesthetic-btn" data-aesthetic="2" data-emoji="😕">
+                                        <span class="emoji">😕</span>
+                                        <span class="label">Ugly</span>
+                                    </button>
+                                    <button type="button" class="aesthetic-btn" data-aesthetic="1" data-emoji="🤢">
+                                        <span class="emoji">🤢</span>
+                                        <span class="label">Gross</span>
+                                    </button>
+                                    <button type="button" class="aesthetic-btn" data-aesthetic="0" data-emoji="💀">
+                                        <span class="emoji">💀</span>
+                                        <span class="label">Dead</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Mess Hall Noise Level -->
+                            <div class="mb-3">
+                                <label for="noiseLevel" class="form-label">🔊 Mess Hall Noise Level</label>
+                                <select class="form-select" id="noiseLevel">
+                                    <option value="1">Whisper Quiet (Library Mode)</option>
+                                    <option value="2">Normal Conversation</option>
+                                    <option value="3">Loud Chatter</option>
+                                    <option value="4">Cafeteria Chaos</option>
+                                    <option value="5">Rock Concert Level</option>
+                                    <option value="6">3 Goats in a Room</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Any notes? (optional)</label>
+                                <textarea class="form-control" id="notes" rows="3" placeholder="e.g., This sambar had more salt than water..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                🍽️ Log This Experience
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Chef Prediction AI -->
+                <div class="card shadow-lg mt-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">🤖 Chef Prediction AI</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="chefPrediction">
+                            <p class="text-muted">Loading tomorrow's menu prediction...</p>
+                        </div>
+                        <button class="btn btn-warning btn-sm" id="refreshPrediction">🔄 Refresh Prediction</button>
+                    </div>
+                </div>
+
+                <!-- Random Food Swap Suggestion -->
+                <div class="card shadow-lg mt-4">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">🍩 Random Food Swap Suggestion</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="foodSwapSuggestion">
+                            <p class="text-muted">Thinking of alternatives...</p>
+                        </div>
+                        <button class="btn btn-success btn-sm" id="refreshSwapSuggestion">🔄 New Suggestion</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Analytics -->
+            <div class="col-lg-6">
+                <!-- Insights Cards -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">🏆 Hall of Fame</h5>
+                                <p class="card-text" id="mostLovedFood">No data yet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">💀 Hall of Shame</h5>
+                                <p class="card-text" id="moodKiller">No data yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chef Popularity Leaderboard -->
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">👨‍🍳 Chef Popularity Leaderboard</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="chefLeaderboard">
+                            <p class="text-muted text-center">No chef data yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Streak Tracker -->
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">🔥 Mood Streaks</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <h6>😍 Happy Streak</h6>
+                                <span class="badge bg-success fs-6" id="happyStreak">0 days</span>
+                            </div>
+                            <div class="col-6">
+                                <h6>😡 Sad Streak</h6>
+                                <span class="badge bg-danger fs-6" id="sadStreak">0 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nostalgia Mode -->
+                <div class="card shadow-lg mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">🕰️ Nostalgia Mode</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="nostalgiaMode">
+                            <p class="text-muted text-center">Remembering the good old days...</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm w-100" id="triggerNostalgia">🕰️ Trigger Nostalgia</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" id="exportPDF">
+                        📄 Generate "Scientific Report"
+                    </button>
+                    <button class="btn btn-outline-success" id="shareBtn">
+                        📱 Share on Social Media
+                    </button>
+                    <button class="btn btn-outline-warning" id="addSampleData">
+                        🎪 Add Sample Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food History -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-secondary text-white">
+                        <h4 class="mb-0">📅 Recent Entries</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="foodHistory" class="history-list">
+                            <p class="text-muted text-center">No food experiences logged yet. Start by logging today's meal!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meme Modal -->
+        <div class="modal fade" id="memeModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">🎭 Mood Reaction</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div id="memeContent">
+                            <h3 id="memeText"></h3>
+                            <p id="memeSubtext" class="text-muted"></p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fake AI Chef Apology Modal -->
+        <div class="modal fade" id="chefApologyModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-warning text-dark">
+                        <h5 class="modal-title">🤖 AI Chef Apology</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div id="chefApologyContent">
+                            <h3 id="chefApologyText"></h3>
+                            <p id="chefApologySubtext" class="text-muted"></p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Accept Apology</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
